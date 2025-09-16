@@ -58,6 +58,7 @@ import { InputSanitizer, defaultSanitizer } from './lib/sanitizer.mjs';
 
 // Import additional builders
 import { BookBuilder } from './lib/builders/book-builder.mjs';
+import { CourseBuilder } from './lib/builders/course-builder.mjs';
 import { DatasetBuilder } from './lib/builders/dataset-builder.mjs';
 import { HowToBuilder } from './lib/builders/howto-builder.mjs';
 import { RecipeBuilder } from './lib/builders/recipe-builder.mjs';
@@ -135,16 +136,16 @@ export function createBuilder(profileType, options = {}) {
     localbusiness: builders.LocalBusinessBuilder,
     product: builders.ProductBuilder,
     event: builders.EventBuilder,
-    book: builders.BookBuilder,
-    course: builders.CourseBuilder,
-    dataset: builders.DatasetBuilder,
-    howto: builders.HowToBuilder,
-    recipe: builders.RecipeBuilder,
-    videoobject: builders.VideoObjectBuilder,
-    faqpage: builders.FAQPageBuilder,
-    qapage: builders.QAPageBuilder,
-    softwareapplication: builders.SoftwareApplicationBuilder,
-    review: builders.ReviewBuilder
+    book: BookBuilder,
+    course: CourseBuilder,
+    dataset: DatasetBuilder,
+    howto: HowToBuilder,
+    recipe: RecipeBuilder,
+    videoobject: VideoObjectBuilder,
+    faqpage: FAQPageBuilder,
+    qapage: QAPageBuilder,
+    softwareapplication: SoftwareApplicationBuilder,
+    review: ReviewBuilder
   };
 
   const Ctor = map[key];
@@ -264,7 +265,7 @@ export const {
 } = builders;
 
 // Export additional builders
-export { BookBuilder, DatasetBuilder, HowToBuilder, RecipeBuilder, VideoObjectBuilder, FAQPageBuilder, QAPageBuilder, SoftwareApplicationBuilder, ReviewBuilder };
+export { BookBuilder, CourseBuilder, DatasetBuilder, HowToBuilder, RecipeBuilder, VideoObjectBuilder, FAQPageBuilder, QAPageBuilder, SoftwareApplicationBuilder, ReviewBuilder };
 
 // Re-export utility classes
 export { ProfileValidator, InputSanitizer, defaultSanitizer };

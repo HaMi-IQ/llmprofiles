@@ -94,10 +94,7 @@
     "profiles/",
     "types/",
     "README.md",
-    "CHANGELOG.md",
-    "ES_MODULE_GUIDE.md",
-    "ESM_USAGE_GUIDE.md",
-    "SCHEMA_ENHANCEMENT_IMPLEMENTATION_GUIDE.md"
+    "CHANGELOG.md"
   ],
   "keywords": [
     "schema.org",
@@ -113,7 +110,8 @@
     "microdata",
     "shacl",
     "json-schema",
-    "dcterms",
+    "ai-seo",
+    "fine tuning website",
     "profile-semantics"
   ],
   "author": "HAMI",

@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@llmprofiles/core.svg)](https://www.npmjs.com/package/@llmprofiles/core)
 [![Downloads](https://img.shields.io/npm/dm/@llmprofiles/core.svg)](https://www.npmjs.com/package/@llmprofiles/core)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE-CODE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
 [![Schema.org](https://img.shields.io/badge/Schema.org-Compatible-green.svg)](https://schema.org/)
 
@@ -10,7 +10,7 @@
 
 <!-- [![minzip](https://img.shields.io/bundlephobia/minzip/@llmprofiles/core?label=bundle%20size)](https://bundlephobia.com/package/@llmprofiles/core) -->
 
-> **Schema.org structured data that “just works” — secured, validated, and ready for SEO, AI, and LLM pipelines.**
+> **High-impact Schema.org builders for top-tier SEO and AI SEO — validated, sanitized, and production-ready.**
 
 * ✅ **Rich-Results friendly** (Google/Bing aware)
 * 🔒 **Built-in XSS/URL sanitization**
@@ -25,7 +25,8 @@
 
 ## 🔗 Quick Links
 
-* [Install](#-install) • [60-sec Demo](#-60-sec-demo) • [Smart Validation](#-smart-validation--autocomplete) • [Why @llmprofilescore](#-why-llmprofilescore) • [Output Modes](#-three-output-modes) • [Examples](#-usage-examples) • [Profiles](#-available-profile-types) • [Security](#-security-features) • [Nextjs/HTML](#-html--nextjs-integration) • [API & Validation](#-advanced-usage) • [FAQ](#-faq) • [Contributing](#-contributing)
+* **[Client Quick Start](#-client-centric-quick-start)** • **[SEO/AI SEO Playbooks](#-seoai-seo-playbooks)** • **[Real-world Applications](#-real-world-applications)** • **[Dev Guide](#-dev-centric-guide)**
+* [Install](#-install) • [60-sec Demo](#-60-sec-demo) • [Smart Validation](#-smart-validation--autocomplete) • [Why @llmprofilescore](#-why-llmprofilescore) • [Output Modes](#-three-output-modes) • [Security](#-security-features) • [HTML/Next.js](#-html--nextjs-integration)
 
 ---
 
@@ -61,6 +62,56 @@ const product = new ProductBuilder(MODES.STRICT_SEO)
 
 console.log(JSON.stringify(product, null, 2));
 ```
+
+---
+
+## 👤 Client-centric Quick Start
+
+If you just want to add valid JSON-LD to your site/app in minutes:
+
+1) Install the package
+
+```bash
+npm i @llmprofiles/core
+```
+
+2) Pick a builder and chain required fields
+
+```ts
+import { ProductBuilder } from '@llmprofiles/core';
+
+const product = new ProductBuilder()
+  .name('Wireless Headphones')
+  .offers(199.99, 'USD', 'InStock')
+  .build();
+```
+
+3) Render as JSON-LD (HTML example)
+
+```html
+<script type="application/ld+json">{ /* JSON.stringify(product) */ }</script>
+```
+
+- **Need examples?** See the `examples/` folder in this package.
+- **Search performance?** Use [STRICT_SEO](#-three-output-modes) (default). For AI pipelines, try [SPLIT_CHANNELS](#-three-output-modes).
+- **Validation tips?** See [Smart Validation](#-smart-validation--autocomplete).
+
+---
+
+## 📈 SEO/AI SEO Playbooks
+
+- **E‑commerce Product Rich Results**
+  - Use `ProductBuilder().name().image().offers()` and keep titles human-format; add `aggregateRating` when available.
+- **Article + FAQ Combo**
+  - Pair `Article` with `FAQPage` on long-form posts to win FAQs and enhance passage ranking.
+- **Local SEO for Multi-location**
+  - `LocalBusiness` per location page; ensure `address`, `telephone`, `openingHours`, and `geo` where possible.
+- **Jobs Indexing Speed**
+  - `JobPosting` with `hiringOrganization`, `jobLocation`, `datePosted`, and `employmentType`.
+- **Split Channels for RAG/AI**
+  - Use `MODES.SPLIT_CHANNELS` to keep SEO pristine while generating an LLM-enriched block for retrieval and summarization.
+
+Use validation helpers to surface missing critical fields and recommended enhancements before shipping.
 
 ---
 
@@ -194,90 +245,26 @@ const out = new ProductBuilder(MODES.SPLIT_CHANNELS)
 
 ---
 
-## 🧪 Usage Examples
+## 🌍 Real-world Applications
 
-**Product**
+- **E-commerce product pages**: Emit `Product` and `Offer` JSON-LD for rich results, price/availability, and LLM ingestion.
+- **Job boards**: Use `JobPosting` to improve SERP visibility and feed AI matchers with validated fields.
+- **Local SEO**: `LocalBusiness` for NAP, hours, and reviews across location pages at scale.
+- **Publishers/blogs**: `Article`, `HowTo`, `FAQPage` to boost discoverability and provide clean AI context.
+- **Course marketplaces**: `Course` metadata for catalogs, comparisons, and learning platforms.
+- **Recipe and content sites**: `Recipe` with ratings and nutrition for rich cards.
+- **Software directories/app stores**: `SoftwareApplication` with rating and operating system fields.
+- **Q&A/Support**: `QAPage` and `FAQPage` to power answer boxes and RAG pipelines.
+- **Datasets/portals**: `Dataset` for data catalogs and machine-readable discovery.
+- **Video platforms**: `VideoObject` for previews, durations, and indexing.
 
-```ts
-import { ProductBuilder } from '@llmprofiles/core';
-
-const product = new ProductBuilder()
-  .name('Wireless Headphones')
-  .description('Noise-cancelling, 30h battery')
-  .brand('AudioTech')
-  .offers(199.99, 'USD', 'InStock')
-  .build();
-```
-
-**Article**
-
-```ts
-import { ArticleBuilder } from '@llmprofiles/core';
-
-const article = new ArticleBuilder()
-  .headline('Structured Data That Actually Helps')
-  .author('Jane Developer')
-  .datePublished('2024-01-15T10:00:00Z')
-  .articleBody('…')
-  .keywords(['SEO','Schema.org','AEO'])
-  .build();
-```
-
-**JobPosting**
-
-```ts
-import { JobPostingBuilder } from '@llmprofiles/core';
-
-const job = new JobPostingBuilder()
-  .title('Senior JavaScript Developer')
-  .hiringOrganization('Tech Corp')
-  .jobLocation('San Francisco, CA')
-  .datePosted('2024-01-15')
-  .employmentType('FULL_TIME')
-  .baseSalary(120000, 'USD', 'YEAR')
-  .build();
-```
-
-**LocalBusiness**
-
-```ts
-import { LocalBusinessBuilder } from '@llmprofiles/core';
-
-const biz = new LocalBusinessBuilder()
-  .name("Joe's Pizza")
-  .address('123 Main St, City, ST 12345')
-  .telephone('+1-555-123-4567')
-  .openingHours('Mo-Fr 11:00-22:00')
-  .priceRange('$$')
-  .build();
-```
+Also useful for: multi-channel metadata (SPLIT_CHANNELS) to keep SEO clean while generating LLM-rich context for retrieval, summarization, and grounding.
 
 ---
 
 ## 📋 Available Profile Types
 
-<details>
-<summary>Click to view profiles</summary>
-
-| Profile                 | Typical Use  | Rich Results? |
-| ----------------------- | ------------ | ------------- |
-| **Article**             | Blog/news    | ✅             |
-| **Product**             | E-commerce   | ✅             |
-| **JobPosting**          | Jobs         | ✅             |
-| **LocalBusiness**       | Local SEO    | ✅             |
-| **Event**               | Events       | ✅             |
-| **Recipe**              | Cooking      | ✅             |
-| **Book**                | Publications | ✅             |
-| **Course**              | Education    | ✅             |
-| **Review**              | Reviews      | ✅             |
-| **FAQPage**             | FAQs         | ✅             |
-| **HowTo**               | Tutorials    | ✅             |
-| **VideoObject**         | Video        | ✅             |
-| **Dataset**             | Data pubs    | ✅             |
-| **SoftwareApplication** | Apps         | ✅             |
-| **QAPage**              | Q\&A         | ✅             |
-
-</details>
+See `profiles/` and `web/profiles/` directories for definitions and examples.
 
 ---
 
@@ -315,42 +302,7 @@ const trusted = new ArticleBuilder(MODES.STRICT_SEO, false)
 
 ## 🌐 HTML & Next.js Integration
 
-**Basic HTML**
-
-```html
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Product Name"
-}
-</script>
-```
-
-**Split Channels (two blocks)**
-
-```html
-<!-- SEO block -->
-<script type="application/ld+json">
-{ /* SEO-optimized JSON-LD */ }
-</script>
-
-<!-- LLM block -->
-<script type="application/ld+json">
-{ /* AI-optimized JSON-LD */ }
-</script>
-```
-
-**Standards Header**
-
-```html
-<head>
-  <link rel="profile" href="https://llmprofiles.org/profiles" />
-  <script type="application/ld+json">{ /* JSON-LD */ }</script>
-</head>
-```
-
-**Next.js**
+**Basic HTML / Next.js**
 
 ```tsx
 import Head from 'next/head';
@@ -374,40 +326,49 @@ export default function Page() {
 
 ---
 
-## 🛠 Advanced Usage
-
-**ESM & CJS**
+## 🛠 Advanced Usage (concise)
 
 ```ts
 // ESM
-import { ProductBuilder, MODES } from '@llmprofiles/core';
+import { ProductBuilder, MODES, validateStructuredData } from '@llmprofiles/core';
 
 // CJS
-const { ProductBuilder, MODES } = require('@llmprofiles/core');
+const { ProductBuilder, MODES, validateStructuredData } = require('@llmprofiles/core');
 ```
 
-**Individual Profile Imports**
-
 ```ts
+// Individual profile imports
 import { productofferProfile } from '@llmprofiles/core/profiles/productoffer';
-import { articleProfile } from '@llmprofiles/core/profiles/article';
-
-console.log(productofferProfile.type);
-console.log(Object.keys(articleProfile.required));
 ```
-
-**Custom Validation**
 
 ```ts
-import { validateStructuredData } from '@llmprofiles/core';
-
-const result = validateStructuredData(
-  { name: 'Product Name', description: 'Description' },
-  'Product'
-);
-
-if (!result.isValid) console.error(result.errors);
+// Custom validation
+const result = validateStructuredData({ name: 'Product Name' }, 'Product');
 ```
+
+---
+
+## 🧑‍💻 Dev-centric Guide
+
+For integrators working with the package in production.
+
+- **Install & Test**
+
+```bash
+npm install
+npm test
+```
+
+- **Build and test all profiles**
+
+```bash
+npm run test   # unit tests
+node test/test-all-builders.js | cat
+```
+
+- **Types and ESM/CJS**: Public types live in `types/`. Both ESM (`index.mjs`) and CJS (`index.js`) builds are shipped.
+
+- **Releases and publishing**: Publishing is automated via CI; avoid manual `npm publish`.
 
 ---
 
@@ -421,19 +382,18 @@ if (!result.isValid) console.error(result.errors);
 
 ---
 
-## ❓ FAQ
+## ❓ FAQ (SEO/AI SEO focused)
 
-**Will this guarantee Google Rich Results?**
-No library can *guarantee* rich results. This package emits Schema.org-compatible JSON-LD aligned with common guidelines; eligibility is determined by search engines and your page/content quality.
-
-**Do I need to configure anything to start?**
-No. Chain a few fields on a builder, call `.build()`, and you’ll get a valid JSON-LD object.
-
-**What’s the difference between `STRICT_SEO` and `SPLIT_CHANNELS`?**
-`STRICT_SEO` outputs a single, clean block for search engines. `SPLIT_CHANNELS` returns `{ seo, llm }` so you can keep SEO pristine while shipping an LLM-rich variant separately.
-
-**Is sanitization always on?**
-Yes (by default). You can disable it per-builder only when you fully trust the input source.
+- **How many JSON-LD blocks per page are OK?** Multiple are fine. Keep one primary block per entity. Avoid conflicting types for the same entity on the same URL.
+- **Where should JSON-LD live? Head or body?** Either works; head is preferred for critical entities. Ensure it renders in the final HTML (SSR/SSG recommended for core SEO blocks).
+- **Can I ship both SEO and AI blocks?** Yes. Use `MODES.SPLIT_CHANNELS` and render `out.seo` for search engines and `out.llm` for AI pipelines/RAG. Do not interlink them unless needed.
+- **Do I need microdata if I use JSON-LD?** No. Prefer JSON-LD alone to avoid duplication conflicts. If both exist, ensure they’re consistent.
+- **How strict is validation?** `build()` enforces required fields and throws; `buildWithWarnings()` collects warnings; `buildUnsafe()` skips validation (not recommended for production).
+- **How do I bypass sanitization for trusted CMS fields?** Pass `new Builder(MODES.STRICT_SEO, false)` to disable sanitization per builder. Use sparingly and only for trusted sources.
+- **International sites: language and locale?** Provide language codes in content where applicable; keep canonical URLs stable and avoid locale-swapping in the same entity.
+- **Product variants (size/color/price)?** Use `offers()` for each purchasable option or aggregate via `aggregateOffer` when detailed variants are not required.
+- **Can I include ratings/reviews safely?** Provide `aggregateRating` with accurate counts. Avoid fabricated review markup or gating user reviews.
+- **How do I validate with Google tools?** Paste rendered HTML/URL into Google’s Rich Results Test. For AI blocks, verify your `llm` output separately and exclude it from SEO tests.
 
 ---
 
@@ -458,11 +418,10 @@ npm test
 
 ## 📚 Resources
 
-* **Docs:** [https://llmprofiles.org](https://llmprofiles.org)
-* **Examples:** ./examples/
-* **API Types:** ./types/
-* **GitHub:** [https://github.com/HaMi-IQ/llmprofiles](https://github.com/HaMi-IQ/llmprofiles)
-* **Issues:** [https://github.com/HaMi-IQ/llmprofiles/issues](https://github.com/HaMi-IQ/llmprofiles/issues)
+- Docs: `https://llmprofiles.org`
+- Examples: `./examples/`
+- API Types: `./types/`
+- GitHub/Issues: `https://github.com/HaMi-IQ/llmprofiles`
 
 ---
 
@@ -472,18 +431,6 @@ MIT — see [LICENSE-CODE](../LICENSE-CODE).
 
 ---
 
-### 🏆 What Devs Say
-
-> “No more guessing what Google wants. The builders produce valid JSON-LD out of the box.”
-> — *Sarah M., SEO Developer*
-
-> “Automatic sanitization saved us from nasty XSS edge cases.”
-> — *Mike R., Full-Stack Engineer*
-
-> “The split channels pattern fits our SEO + LLM pipeline perfectly.”
-> — *Alex K., AI Engineer*
-
----
 
 **Ready to ship safer, richer structured data?**
 `npm i @llmprofiles/core` and go.

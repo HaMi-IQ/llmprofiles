@@ -262,5 +262,3 @@ export class CourseBuilder extends BaseProfileBuilder {
     return this;
   }
 }
-
-export { CourseBuilder };

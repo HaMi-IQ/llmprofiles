@@ -1,7 +1,26 @@
+## [Unreleased]
+
+### Added
+- README: Client-centric Quick Start, Real-world Applications, Dev-centric Guide.
+
+### Changed
+- README: Removed lengthy example blocks, collapsible profiles table, and testimonials to keep docs concise.
+- README: Consolidated Advanced Usage and HTML/Next.js integration into shorter sections.
+
 ## [2.0.5-alpha.0] - 2025-09-06
 
-### Changes
-- Version bump to 2.0.5-alpha.0
+### Changed
+- README: Overhauled to be consumer-focused with SEO/AI SEO playbooks.
+- README: Streamlined content, removed verbose examples and deprecated links.
+- README: Fixed license badge link, removed dead anchors.
+- README: Simplified Dev Guide (install/test only; CI-based publishing note).
+
+### Added
+- README: Client-centric Quick Start, Real-world Applications.
+- README: Advanced, practitioner-focused FAQ for SEO and AI SEO use.
+
+### Note
+- Package APIs unchanged in this prerelease; documentation and DX improvements only.
 
 ## [2.0.4] - 2025-09-06
 
