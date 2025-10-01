@@ -3,6 +3,8 @@
 ![AEO-Ready](https://img.shields.io/badge/AEO-Ready-brightgreen)
 ![Profile-Discovery](https://img.shields.io/badge/.well--known-passed-brightgreen)
 ![CI-Contracts](https://img.shields.io/github/actions/workflow/status/HaMi-IQ/llmprofiles/validate-llmprofiles.yml?label=contracts)
+![NPM Version](https://img.shields.io/npm/v/@llmprofiles/core)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
 <link rel="canonical" href="https://llmprofiles.org/">
 
@@ -498,4 +500,4 @@ We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.
 
 ---
 
-**Maintained by HAMI** • **Version:** 1.0.0 • **Last Updated:** 2025-08-28# Test workflow trigger
+**Maintained by HAMI** • **Version:** 1.0.0 • **Last Updated:** 2025-08-28
