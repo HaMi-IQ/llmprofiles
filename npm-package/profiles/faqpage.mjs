@@ -8,7 +8,7 @@ export const faqpageProfile = {
   "category": "interaction",
   "schemaType": "https://schema.org/FAQPage",
   "profileUrl": "https://llmprofiles.org/profiles/interaction/faqpage/v1/index.jsonld",
-  "description": "A page listing multiple user-relevant questions with their accepted answers.",
+  "description": "A page listing multiple user-relevant questions with their accepted answers optimized for AI processing and rich search results. Supports Google Rich Results and provides structured data for LLM training.",
   "required": {
     "@type": {
       "const": "FAQPage"
