@@ -5,6 +5,8 @@ All notable changes to this project will be documented here.
 ## [Unreleased]
 
 ### Added
+- Enhanced FAQ page profile documentation with Google Rich Results support
+- NPM and license badges in README for better project visibility
 - Recipe profile v1 (recipe/v1/index.jsonld) at https://llmprofiles.org/profiles/content/recipe/v1
 - Recipe page schema (recipe/v1/page.schema.json) for on-page JSON-LD validation
 - Recipe output schema (recipe/v1/output.schema.json) for extracted content validation
