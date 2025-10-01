@@ -1,0 +1,226 @@
+# CodeRabbit Configuration for LLM Profiles Project
+# This configuration is tailored for a structured data profiles project
+
+# Global settings
+review:
+  # Enable comprehensive reviews for this structured data project
+  enabled: true
+  
+  # Focus on code quality, schema validation, and documentation
+  focus:
+    - "code_quality"
+    - "schema_validation" 
+    - "documentation"
+    - "json_ld_standards"
+    - "semantic_web_best_practices"
+    - "github_actions_optimization"
+    - "npm_package_management"
+
+# Language-specific settings
+languages:
+  javascript:
+    # Focus on Node.js best practices for this project
+    focus:
+      - "node_js_best_practices"
+      - "async_await_patterns"
+      - "error_handling"
+      - "performance"
+    
+  json:
+    # Special attention to JSON-LD and schema validation
+    focus:
+      - "json_ld_validation"
+      - "schema_org_compliance"
+      - "semantic_web_standards"
+      - "structured_data_quality"
+    
+  yaml:
+    # Focus on CI/CD and configuration best practices
+    focus:
+      - "yaml_syntax"
+      - "github_actions_best_practices"
+      - "ci_cd_optimization"
+
+  markdown:
+    # Focus on documentation quality and structure
+    focus:
+      - "documentation_quality"
+      - "markdown_best_practices"
+      - "technical_writing"
+      - "readme_standards"
+
+# File-specific rules
+files:
+  # JSON-LD profile files
+  "profiles/**/*.jsonld":
+    focus:
+      - "json_ld_validation"
+      - "schema_org_compliance"
+      - "semantic_web_standards"
+      - "profile_consistency"
+    
+  # Schema files
+  "**/*.schema.json":
+    focus:
+      - "json_schema_validation"
+      - "schema_design"
+      - "validation_coverage"
+    
+  # Documentation files
+  "docs/**/*.md":
+    focus:
+      - "documentation_quality"
+      - "technical_writing"
+      - "readme_standards"
+      - "api_documentation"
+    
+  # Scripts and build tools
+  "scripts/**/*.js":
+    focus:
+      - "node_js_best_practices"
+      - "error_handling"
+      - "performance"
+      - "maintainability"
+    
+  # Package configuration
+  "package.json":
+    focus:
+      - "npm_best_practices"
+      - "dependency_management"
+      - "script_optimization"
+    
+  # GitHub Actions
+  ".github/workflows/**/*.yml":
+    focus:
+      - "github_actions_best_practices"
+      - "ci_cd_optimization"
+      - "security_best_practices"
+      - "workflow_efficiency"
+      - "npm_publish_automation"
+      - "deployment_optimization"
+    
+  # NPM Package specific files
+  "npm-package/**/*.js":
+    focus:
+      - "npm_package_best_practices"
+      - "es_module_compatibility"
+      - "commonjs_compatibility"
+      - "tree_shaking_optimization"
+      - "package_exports_validation"
+    
+  # NPM Package configuration
+  "npm-package/package.json":
+    focus:
+      - "npm_package_configuration"
+      - "exports_field_validation"
+      - "module_resolution"
+      - "dependency_optimization"
+
+# Ignore certain files and patterns
+ignore:
+  # Generated files
+  - "node_modules/**"
+  - "dist/**"
+  - "build/**"
+  - "coverage/**"
+  
+  # Large data files
+  - "training/**/*.jsonl"
+  - "examples/**/*.json"
+  
+  # Temporary files
+  - "*.tmp"
+  - "*.log"
+  - ".DS_Store"
+
+# Custom rules for this project
+custom_rules:
+  # JSON-LD specific rules
+  json_ld_validation:
+    - "Ensure @context is properly set"
+    - "Verify @type follows Schema.org standards"
+    - "Check for required properties"
+    - "Validate @id uniqueness and format"
+  
+  # Schema validation rules
+  schema_validation:
+    - "Ensure schema covers all required fields"
+    - "Verify schema follows JSON Schema standards"
+    - "Check for proper type definitions"
+    - "Validate enum values where applicable"
+  
+  # Documentation rules
+  documentation_quality:
+    - "Ensure examples are complete and working"
+    - "Verify API documentation is up to date"
+    - "Check for broken links"
+    - "Validate markdown formatting"
+  
+  # Profile consistency rules
+  profile_consistency:
+    - "Ensure profile versions follow SemVer"
+    - "Verify profile structure consistency"
+    - "Check for proper metadata"
+    - "Validate profile relationships"
+  
+  # GitHub Actions specific rules
+  github_actions_optimization:
+    - "Ensure workflows are efficient and not redundant"
+    - "Verify proper use of caching and artifacts"
+    - "Check for security best practices in workflows"
+    - "Validate proper error handling and notifications"
+  
+  # NPM package specific rules
+  npm_package_management:
+    - "Ensure proper exports field configuration"
+    - "Verify ES module and CommonJS compatibility"
+    - "Check for proper tree shaking support"
+    - "Validate package.json metadata and scripts"
+
+# Review preferences
+preferences:
+  # Be thorough with structured data
+  thoroughness: "high"
+  
+  # Focus on semantic web standards
+  standards_focus: "semantic_web"
+  
+  # Emphasize validation and testing
+  validation_focus: "high"
+  
+  # Documentation quality is important
+  documentation_focus: "high"
+
+# Auto-approve settings (be conservative for this project)
+auto_approve:
+  # Only auto-approve very minor changes
+  enabled: false
+  
+  # Require manual review for schema changes
+  require_review_for:
+    - "schema changes"
+    - "profile modifications"
+    - "documentation updates"
+    - "configuration changes"
+
+# Security and compliance
+security:
+  # Focus on security best practices
+  enabled: true
+  
+  # Check for sensitive data in schemas
+  sensitive_data_check: true
+  
+  # Validate external references
+  external_reference_check: true
+
+# Performance considerations
+performance:
+  # Optimize for large JSON-LD files
+  large_file_handling: true
+  
+  # Focus on schema performance
+  schema_optimization: true
+  
+  # Consider build time impact
+  build_impact_analysis: true
